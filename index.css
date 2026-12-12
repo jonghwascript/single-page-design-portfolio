@@ -1,0 +1,103 @@
+:root {
+  /* Color */
+  --color-neutral-900: #030303;
+  --color-neutral-400: #6A6662;
+  --color-neutral-200: #FFF7F0;
+  --color-neutral-0: #FFFFFF;
+  --color-light-red-500: #E16B5B;
+  --color-galactic-blue-500: #755CDE;
+  --color-summer-yellow-500: #F6A560;
+  --color-pink-500: #F39E9E;
+  --color-cyan-500: #61C4B7;
+  --color-dark-purple-500: #552049;
+
+  /* Typography */
+  --font-family: "Plus Jakarta Sans", sans-serif;
+  --letter-spacing: 0;
+  --text-preset-1: 700 3.5rem/1.3 var(--font-family);
+  --text-preset-1-mobile: 700 2.5rem/1.2 var(--font-family);
+  --text-preset-2: 700 2.5rem/1.3 var(--font-family);
+  --text-preset-3: 700 1.5rem/1.3 var(--font-family);
+  --text-preset-4: 500 1.125rem/1.5 var(--font-family);
+  --text-preset-5: 700 1rem/1.5 var(--font-family);
+
+  /* spacing */
+  --spacing-0: 0px;
+  --spacing-025: 2px;
+  --spacing-050: 4px;
+  --spacing-075: 6px;
+  --spacing-100: 8px;
+  --spacing-150: 12px;
+  --spacing-200: 16px;
+  --spacing-250: 20px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-600: 48px;
+  --spacing-800: 64px;
+  --spacing-1000: 80px;
+
+  /* radius */
+  --radius-0: 0px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-full: 999px;
+}
+
+/* ===== 리셋 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+figure,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.u-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
