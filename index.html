@@ -18,10 +18,27 @@
       rel="stylesheet"
       href="./index.css"
     />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="./js/vendor/splide@4.1.4/splide.min.css"
+    />
     <title>Frontend Mentor | Single-page design portfolio</title>
   </head>
   <body>
-    <main>
+    <main class="c-main">
       <section class="c-hero">
         <nav class="c-hero__nav">
           <img
@@ -29,7 +46,7 @@
             alt=""
             class="c-hero__logo"
           />
-          <button>Free Consultation</button>
+          <button class="c-hero__button">Free Consultation</button>
         </nav>
         <div class="c-hero__content">
           <h1 class="c-hero__title">Design solutions made easy</h1>
@@ -39,109 +56,137 @@
           </p>
         </div>
         <ul class="c-hero__service">
-          <li class="c-hero__item">
+          <li class="c-hero__item c-hero__item--design">
             <img
               class="c-hero__icon"
+              width="128"
+              height="192"
               src="./assets/pattern-graphic-design.svg"
               alt=""
             />
-            <h2 class="c-hero__subtitle">Graphic Design</h2>
+            <h2 class="c-hero__service-name">Graphic Design</h2>
           </li>
-          <li class="c-hero__item">
+          <li class="c-hero__item c-hero__item--ui">
             <img
               class="c-hero__icon"
+              width="64"
+              height="64"
               src="./assets/pattern-ui-ux.svg"
               alt=""
             />
-            <h2 class="c-hero__subtitle">UI/UX</h2>
+            <h2 class="c-hero__service-name">UI/UX</h2>
           </li>
-          <li class="c-hero__item">
+          <li class="c-hero__item c-hero__item--apps">
             <img
               class="c-hero__icon"
+              width="64"
+              height="64"
               src="./assets/pattern-apps.svg"
               alt=""
             />
-            <h2 class="c-hero__subtitle">Apps</h2>
+            <h2 class="c-hero__service-name">Apps</h2>
           </li>
-          <li class="c-hero__item">
+          <li class="c-hero__item c-hero__item--photo">
             <img
               class="c-hero__icon"
+              width="160"
+              height="64"
               src="./assets/pattern-photography.svg"
               alt=""
             />
-            <h2 class="c-hero__subtitle">Photography</h2>
+            <h2 class="c-hero__service-name">Photography</h2>
           </li>
-          <li class="c-hero__item">
+          <li class="c-hero__item c-hero__item--illust">
             <img
               class="c-hero__icon"
+              width="128"
+              height="64"
               src="./assets/pattern-illustrations.svg"
               alt=""
             />
-            <h2 class="c-hero__subtitle">Illustrations</h2>
+            <h2 class="c-hero__service-name">Illustrations</h2>
           </li>
-          <li class="c-hero__item">
+          <li class="c-hero__item c-hero__item--motion">
             <img
               class="c-hero__icon"
+              width="128"
+              height="64"
               src="./assets/pattern-motion-graphics.svg"
               alt=""
             />
-            <h2 class="c-hero__subtitle">Motion Graphics</h2>
+            <h2 class="c-hero__service-name">Motion Graphics</h2>
           </li>
         </ul>
       </section>
       <section class="c-about">
         <img
           src="./assets/image-amy.webp"
+          width="300"
+          height="300"
           alt=""
           class="c-about__profile"
         />
-        <div class="c-about__text">
-          <h2 class="c-about__title">
-            I’m Amy, and I’d love to work on your next project
-          </h2>
-          <p class="c-about__description">
-            I love working with others to create beautiful design solutions.
-            I’ve designed everything from brand illustrations to complete mobile
-            apps. I’m also handy with a camera!
-          </p>
+        <div class="c-about__container">
+          <div class="c-about__text">
+            <h2 class="c-about__title">
+              I’m Amy, and I’d love to work on your next project
+            </h2>
+            <p class="c-about__description">
+              I love working with others to create beautiful design solutions.
+              I’ve designed everything from brand illustrations to complete
+              mobile apps. I’m also handy with a camera!
+            </p>
+          </div>
+          <button class="c-about__button">Free Consultation</button>
         </div>
-        <button class="c-about__button">Free Consultation</button>
       </section>
       <section class="c-my-work">
         <h2 class="c-my-work__title">My Work</h2>
-        <div class="splide__track">
-          <ul class="splide__list">
-            <li class="splide__slide">
-              <img
-                src="./assets/image-slide-1.jpg"
-                alt="Interlocking turquoise ribbons scatter fine gold streaks across a pale blue background."
-              />
-            </li>
-            <li class="splide__slide">
-              <img
-                src="./assets/image-slide-2.jpg"
-                alt="Navy and lavender pattern built from circles, arrows and stylized eyes."
-              />
-            </li>
-            <li class="splide__slide">
-              <img
-                src="./assets/image-slide-3.jpg"
-                alt="Good Newspaper cover with colorful geometric illustrations and a hand making a peace sign."
-              />
-            </li>
-            <li class="splide__slide">
-              <img
-                src="./assets/image-slide-4.jpg"
-                alt="Black record sleeve with staggered white lettering, stacked over yellow sleeves and vinyl records."
-              />
-            </li>
-            <li class="splide__slide">
-              <img
-                src="./assets/image-slide-5.jpg"
-                alt="Ben Kolde’s mobile portfolio with a single-column introduction and a “See my work” button."
-              />
-            </li>
-          </ul>
+        <div class="splide">
+          <div class="splide__track">
+            <ul class="splide__list">
+              <li class="splide__slide">
+                <img
+                  width="270"
+                  height="180"
+                  src="./assets/image-slide-1.jpg"
+                  alt="Interlocking turquoise ribbons scatter fine gold streaks across a pale blue background."
+                />
+              </li>
+              <li class="splide__slide">
+                <img
+                  width="270"
+                  height="180"
+                  src="./assets/image-slide-2.jpg"
+                  alt="Navy and lavender pattern built from circles, arrows and stylized eyes."
+                />
+              </li>
+              <li class="splide__slide">
+                <img
+                  width="270"
+                  height="180"
+                  src="./assets/image-slide-3.jpg"
+                  alt="Good Newspaper cover with colorful geometric illustrations and a hand making a peace sign."
+                />
+              </li>
+              <li class="splide__slide">
+                <img
+                  width="270"
+                  height="180"
+                  src="./assets/image-slide-4.jpg"
+                  alt="Black record sleeve with staggered white lettering, stacked over yellow sleeves and vinyl records."
+                />
+              </li>
+              <li class="splide__slide">
+                <img
+                  width="270"
+                  height="180"
+                  src="./assets/image-slide-5.jpg"
+                  alt="Ben Kolde’s mobile portfolio with a single-column introduction and a “See my work” button."
+                />
+              </li>
+            </ul>
+          </div>
         </div>
         <div class="c-my-work__pagination">
           <button class="c-my-work__prev">
@@ -159,24 +204,33 @@
         </div>
       </section>
       <section class="c-cta">
-        <div class="c-cta__contract">
-          <h2 class="c-cta__title">Book a call with me</h2>
-          <p class="c-cta__description">
-            I’d love to have a chat to see how I can help you. The best first
-            step is for us to discuss your project during a free consultation.
-            Then we can move forward from there.
-          </p>
+        <div class="c-cta__container">
+          <div class="c-cta__contract">
+            <h2 class="c-cta__title">Book a call with me</h2>
+            <p class="c-cta__description">
+              I’d love to have a chat to see how I can help you. The best first
+              step is for us to discuss your project during a free consultation.
+              Then we can move forward from there.
+            </p>
+          </div>
+          <button class="c-cta__button c-cta__button--red">
+            Free Consultation
+          </button>
         </div>
-        <button>Free Consultation</button>
         <nav class="c-cta__nav">
           <img
             src="./assets/logo.svg"
             alt=""
             class="c-cta__logo"
           />
-          <button>Free Consultation</button>
+          <button class="c-cta__button">Free Consultation</button>
         </nav>
       </section>
     </main>
   </body>
+  <script src="./js/vendor/splide@4.1.4/splide.min.js"></script>
+  <script
+    type="module"
+    src="./js/index.js"
+  ></script>
 </html>
