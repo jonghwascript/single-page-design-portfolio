@@ -147,13 +147,19 @@ body {
 }
 
 .c-hero__button:hover,
-.c-cta__button:hover {
+.c-cta__button:hover,
+.c-my-work__prev:hover,
+.c-my-work__next:hover {
   background-color: var(--color-galactic-blue-500);
 }
 
 .c-hero__button:focus-visible,
-.c-cta__button:focus-visible {
-  outline: 2px solid #979797;
+.c-cta__button:focus-visible,
+.c-cta__button--red:focus-visible,
+.c-my-work__prev:focus-visible,
+.c-my-work__next:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-neutral-200);
+  outline: 2px solid var(--color-galactic-blue-500);
   outline-offset: 2px;
 }
 
@@ -363,11 +369,11 @@ body {
 
 .c-cta__button--red:hover {
   background-color: var(--color-summer-yellow-500);
+  color: var(--color-neutral-0);
 }
 
 .c-cta__button--red:focus-visible {
-  outline: 2px solid #979797;
-  outline-offset: 2px;
+  outline-color: var(--color-light-red-500);
 }
 
 @media (min-width: 48em) {
