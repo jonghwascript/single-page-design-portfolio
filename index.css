@@ -239,13 +239,14 @@ body {
 }
 
 .c-about__container {
+  margin-block-start: var(--spacing-300);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-400);
+  align-items: center;
 }
 
 .c-about__text {
-  margin-block-start: var(--spacing-300);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-250);
@@ -309,12 +310,12 @@ body {
 
 .c-cta {
   margin-block-start: var(--spacing-800);
-    display: flex;
+  display: flex;
   flex-direction: column;
   gap: var(--spacing-400);
 }
 
-.c-cta__container{
+.c-cta__container {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-500);
@@ -344,4 +345,76 @@ body {
 
 .c-cta__button--red {
   background-color: var(--color-light-red-500);
+}
+
+@media (min-width: 48em) {
+  .c-main {
+    width: min(100%, 768px);
+  }
+
+  .c-hero,
+  .c-about,
+  .c-cta {
+    padding-inline: var(--spacing-400);
+  }
+
+  .c-hero__logo,
+  .c-cta__logo {
+    width: 64px;
+  }
+
+  .c-hero__button,
+  .c-cta__button {
+    width: 234px;
+    height: 56px;
+  }
+
+  .c-hero__title {
+    font: var(--text-preset-1);
+  }
+
+  .c-hero__description {
+    width: 37.25rem;
+    margin-inline: auto;
+    word-break: break-all;
+  }
+
+  .c-hero__service {
+    grid-template-columns: 342px 159px 159px;
+    grid-template-rows: 182px 162px 182px;
+    column-gap: var(--spacing-250);
+    grid-template-areas:
+      "design ui apps"
+      "design illust illust"
+      "photo motion motion";
+  }
+
+  .c-about {
+    margin-block-start: var(--spacing-1000);
+  }
+
+  .c-my-work {
+    margin-block-start: var(--spacing-1000);
+  }
+
+  .splide__slide > img {
+    width: 540px;
+    height: 360px;
+  }
+
+  .c-my-work__prev,
+  .c-my-work__next {
+    width: 64px;
+    height: 64px;
+  }
+
+  .c-cta__container {
+    padding-block: var(--spacing-800);
+    padding-inline: var(--spacing-500);
+  }
+
+  .c-cta__description {
+    width: 540px;
+    word-break: break-all;
+  }
 }
