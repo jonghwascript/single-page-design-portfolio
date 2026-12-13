@@ -124,6 +124,7 @@ body {
 .c-cta__nav {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .c-hero__logo,
@@ -142,6 +143,18 @@ body {
   padding-block-end: var(--spacing-200);
   border-radius: var(--radius-full);
   background-color: var(--color-neutral-900);
+  transition: background-color 0.2s;
+}
+
+.c-hero__button:hover,
+.c-cta__button:hover {
+  background-color: var(--color-galactic-blue-500);
+}
+
+.c-hero__button:focus-visible,
+.c-cta__button:focus-visible {
+  outline: 2px solid #979797;
+  outline-offset: 2px;
 }
 
 .c-hero__content {
@@ -345,6 +358,16 @@ body {
 
 .c-cta__button--red {
   background-color: var(--color-light-red-500);
+  transition: background-color 0.2s;
+}
+
+.c-cta__button--red:hover {
+  background-color: var(--color-summer-yellow-500);
+}
+
+.c-cta__button--red:focus-visible {
+  outline: 2px solid #979797;
+  outline-offset: 2px;
 }
 
 @media (min-width: 48em) {
@@ -361,6 +384,7 @@ body {
   .c-hero__logo,
   .c-cta__logo {
     width: 64px;
+    height: 64px;
   }
 
   .c-hero__button,
@@ -397,7 +421,7 @@ body {
     margin-block-start: var(--spacing-1000);
   }
 
-  .splide__slide > img {
+  .c-my-work__image {
     width: 540px;
     height: 360px;
   }
@@ -416,5 +440,81 @@ body {
   .c-cta__description {
     width: 540px;
     word-break: break-all;
+  }
+}
+
+@media (min-width: 64em) {
+  .c-main {
+    width: min(100%, 1110px);
+  }
+
+  .c-hero,
+  .c-about,
+  .c-cta {
+    padding-inline: 0;
+  }
+
+  .c-hero__description {
+    max-width: 568px;
+    width: 100%;
+  }
+
+  .c-hero__service {
+    grid-template-columns: minmax(0, 354fr) repeat(2, minmax(0, 165fr)) minmax(
+        0,
+        354fr
+      );
+    grid-template-rows: 182px 158px;
+    column-gap: var(--spacing-300);
+    row-gap: var(--spacing-300);
+    grid-template-areas:
+      "design ui     apps   photo"
+      "design illust illust motion";
+  }
+
+  .c-about {
+    margin-block-start: 120px;
+    display: flex;
+    gap: 125px;
+    align-items: center;
+  }
+
+  .c-about__profile {
+    width: 440px;
+    height: 440px;
+    margin-inline: 0;
+  }
+
+  .c-about__title,
+  .c-about__description {
+    text-align: left;
+  }
+
+  .c-about__button {
+    margin-inline-end: auto;
+  }
+
+  .c-my-work {
+    margin-block-start: 120px;
+    gap: var(--spacing-600);
+  }
+
+  .splide__track {
+    /* 1440px 화면에서는 부모가 최대 너비인 1110px라서 마진이 (1110 − 1440) ÷ 2 = -165px */
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .c-cta__container {
+    flex-direction: row;
+  }
+
+  .c-cta__title,
+  .c-cta__description {
+    text-align: left;
+  }
+
+  .c-cta__button.c-cta__button--red {
+    margin-inline-start: auto;
+    margin-inline-end: 56px;
   }
 }
