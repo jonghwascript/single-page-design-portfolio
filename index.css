@@ -108,34 +108,36 @@ body {
   height: 100vh;
 }
 
-.c-main {
+.c-header,
+.c-main,
+.c-footer {
   width: min(100%, 375px);
   padding-block-start: var(--spacing-300);
   margin-inline: auto;
 }
 
+.c-header,
+.c-footer,
 .c-hero,
 .c-about,
 .c-cta {
   padding-inline: var(--spacing-200);
 }
 
-.c-hero__nav,
-.c-cta__nav {
+.c-header,
+.c-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.c-hero__logo,
-.c-cta__logo {
+.c-logo {
   flex-shrink: 0;
   width: 48px;
   height: auto;
 }
 
-.c-hero__button,
-.c-cta__button {
+.c-button {
   font: var(--text-preset-5);
   color: var(--color-neutral-200);
   padding-inline: var(--spacing-300);
@@ -146,16 +148,13 @@ body {
   transition: background-color 0.2s;
 }
 
-.c-hero__button:hover,
-.c-cta__button:hover,
+.c-button:hover,
 .c-my-work__prev:hover,
 .c-my-work__next:hover {
   background-color: var(--color-galactic-blue-500);
 }
 
-.c-hero__button:focus-visible,
-.c-cta__button:focus-visible,
-.c-cta__button--red:focus-visible,
+.c-button:focus-visible,
 .c-my-work__prev:focus-visible,
 .c-my-work__next:focus-visible {
   box-shadow: 0 0 0 2px var(--color-neutral-200);
@@ -286,10 +285,6 @@ body {
 .c-about__button {
   padding-block: var(--spacing-200);
   padding-inline: var(--spacing-600);
-  font: var(--text-preset-5);
-  background-color: var(--color-light-red-500);
-  border-radius: var(--radius-full);
-  color: var(--color-neutral-200);
 }
 
 .c-my-work {
@@ -311,6 +306,7 @@ body {
 }
 
 .c-my-work__pagination {
+  margin-block-start: var(--spacing-500);
   display: flex;
   justify-content: center;
   gap: var(--spacing-200);
@@ -362,39 +358,40 @@ body {
   text-align: center;
 }
 
-.c-cta__button--red {
+.c-button--red {
   background-color: var(--color-light-red-500);
-  transition: background-color 0.2s;
 }
 
-.c-cta__button--red:hover {
+.c-button--red:hover {
   background-color: var(--color-summer-yellow-500);
   color: var(--color-neutral-0);
 }
 
-.c-cta__button--red:focus-visible {
+.c-button--red:focus-visible {
   outline-color: var(--color-light-red-500);
 }
 
 @media (min-width: 48em) {
-  .c-main {
+  .c-header,
+  .c-main,
+  .c-footer {
     width: min(100%, 768px);
   }
 
+  .c-header,
+  .c-footer,
   .c-hero,
   .c-about,
   .c-cta {
     padding-inline: var(--spacing-400);
   }
 
-  .c-hero__logo,
-  .c-cta__logo {
+  .c-logo {
     width: 64px;
     height: 64px;
   }
 
-  .c-hero__button,
-  .c-cta__button {
+  .c-button {
     width: 234px;
     height: 56px;
   }
@@ -432,6 +429,10 @@ body {
     height: 360px;
   }
 
+  .c-my-work__pagination{
+    margin-block-start: var(--spacing-600);
+  }
+
   .c-my-work__prev,
   .c-my-work__next {
     width: 64px;
@@ -450,10 +451,14 @@ body {
 }
 
 @media (min-width: 64em) {
-  .c-main {
+  .c-header,
+  .c-main,
+  .c-footer {
     width: min(100%, 1110px);
   }
 
+  .c-header,
+  .c-footer,
   .c-hero,
   .c-about,
   .c-cta {
@@ -519,7 +524,7 @@ body {
     text-align: left;
   }
 
-  .c-cta__button.c-cta__button--red {
+  .c-cta__button {
     margin-inline-start: auto;
     margin-inline-end: 56px;
   }
