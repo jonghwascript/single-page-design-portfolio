@@ -1,102 +1,101 @@
-# Frontend Mentor - Single-page design portfolio
+# Frontend Mentor - Single-page design portfolio solution
 
-![Design preview for the Single-page design portfolio coding challenge](./preview.jpg)
+This is a solution to the [Single-page design portfolio challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/singlepage-design-portfolio-2MMhyhfKVo). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+### The challenge
 
-## The challenge
-
-Your challenge is to build out this single-page design portfolio site and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So, if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the site depending on their device's screen size
 - See hover states for all interactive elements on the page
 - Navigate the slider using either their mouse/trackpad or keyboard
 
-### Want some support on the challenge?
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![Desktop layout of the portfolio page at 1440px wide](./screenshot.jpg)
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. **Please be sure not to share it with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+- Solution URL: [GitHub repository](https://github.com/jonghwascript/single-page-design-portfolio)
+- Live Site URL: [GitHub Pages](https://jonghwascript.github.io/single-page-design-portfolio/)
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. Some images are reusable at multiple screen sizes. So, if you don't see an image in a specific folder, it will typically be in another folder for that page.
+## My process
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project. Our fonts always come from [Google Fonts](https://fonts.google.com/).
+### Built with
 
-## Using AI coding assistants
+- Semantic HTML5 markup
+- CSS custom properties (color, spacing, radius and type presets)
+- Flexbox
+- CSS Grid with named template areas
+- Mobile-first workflow (breakpoints at 48em and 64em)
+- BEM class names (`block__element--modifier`)
+- [Splide](https://splidejs.com/) 4.1.4 - carousel for the "My Work" slider
+- GitHub Actions - deploys the site to GitHub Pages on every push to `main`
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### What I learned
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+**Pick elements by meaning, not by looks.** The service names ("Graphic Design", "UI/UX", …) were `<h2>`s at first because they are big and bold. That added six fake headings to the page outline next to the real ones ("My Work", "Book a call with me"). They are labels inside a list, so they became paragraphs. The size comes from a class.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+**`list-style: none` can remove list semantics.** Safari with VoiceOver stops announcing a list as a list when its bullets are removed. Because the number of services is useful information, I put the role back:
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+```html
+<ul class="c-hero__service" role="list">
+```
 
-## Building your project
+**Name regions with the heading that is already there.** The carousel root is a `<section>` linked to the visible "My Work" heading, so it is a named region even before JavaScript runs:
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+```html
+<h2 class="c-my-work__title" id="my-work-title">My Work</h2>
+<section class="splide" aria-labelledby="my-work-title">
+```
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the Figma design file to GitHub. With these premium challenges, please be sure not to share the Figma design file in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+**Let grid rows grow with their content.** Fixed row heights matched the design but cut off text when the browser font size was set to 200%. `minmax()` keeps the design height as a minimum, and `minmax(0, 1fr)` stops a long word from pushing a column wider than the screen:
 
-## Deploying your project
+```css
+.c-hero__service {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows:
+    minmax(364px, auto) minmax(182px, auto) minmax(162px, auto)
+    minmax(182px, auto) minmax(182px, auto);
+}
+```
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+**`word-break: break-all` and `overflow-wrap: anywhere` are different.** `break-all` split words like "first" into "st / ep" even when there was room. `overflow-wrap: anywhere` only breaks a word when it cannot fit, which keeps service names inside their cards at large font sizes.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**One reusable component instead of shared selectors.** The "Free Consultation" button appears four times in two colors. Instead of `c-hero__button` and `c-cta__button` with the same styles, it is now `c-button` with a `c-button--red` modifier. Section classes such as `c-about__button` only set spacing.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**The browser hides broken markup.** A closing tag typed with the wrong keyboard layout (`</ㅔ>` instead of `</p>`) still rendered correctly, because the parser ignored it and `</li>` closed the paragraph. A page that looks right can still be invalid, so I now check markup with the W3C validator and look at the live DOM in DevTools. The same applies to `<script>` tags placed after `</body>`: they work only because the browser moves them.
 
-## Create a custom `README.md`
+### Continued development
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+- Decide whether "Free Consultation" should go somewhere (`<a href>`) or do something on the page (`<button>`, for example to open a `<dialog>`). It stays a `<button type="button">` until that is decided.
+- Fix the horizontal scrollbar on wide screens. The full-bleed carousel uses `calc(50% - 50vw)`, and `100vw` includes the scrollbar width on Windows.
+- Test the list and carousel announcements with Safari and VoiceOver. So far they are only checked in the Chrome accessibility tree.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### Useful resources
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- [MDN: `minmax()`](https://developer.mozilla.org/en-US/docs/Web/CSS/minmax) - explains the minimum and maximum track sizes used in the services grid.
+- [MDN: `overflow-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-wrap) - shows how `anywhere` differs from `break-word` when sizing content.
+- [Splide accessibility guide](https://splidejs.com/guides/accessibility/) - which roles and labels Splide adds to the carousel.
+- [W3C Markup Validation Service](https://validator.w3.org/) - catches markup errors the browser silently fixes.
+- [Scott O'Hara: "Fixing" lists](https://www.scottohara.me/blog/2019/01/12/lists-and-safari.html) - why Safari drops list semantics and when `role="list"` is worth adding.
 
-## Submitting your solution
+## Author
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the Figma design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-**Have fun building!** 🚀
+- Frontend Mentor - [@jonghwascript](https://www.frontendmentor.io/profile/jonghwascript)
+- GitHub - [@jonghwascript](https://github.com/jonghwascript)
